@@ -37,6 +37,7 @@ class FactoryController:
 
         # bookkeeping for stats
         self.move_log = []                 # every MoveCommand issued
+        self.devices = []                  # every device that has arrived
         self.arrived = 0
         self.tested = 0
         self.safety_violations = 0         # devices that reached testing without a full charge (should stay 0)
@@ -59,6 +60,7 @@ class FactoryController:
         d.state = "IDLE"
         d.location = self.idle_rack.name
         self.idle_rack.put(d)
+        self.devices.append(d)
         self.arrived += 1
         print(f"Time {self.env.now:.2f} Device {d.device_id} State {d.state}"
               f" | rack size {self.idle_rack.size()}")
@@ -82,6 +84,7 @@ class FactoryController:
         for cs in self.charging_stations:
             if cs.is_available_charging():
                 cs.reserve_charging(d)               # hold the station so nobody else takes it
+                d.charger_id = cs.station_id
                 print(f"Time {self.env.now:.2f} Device {d.device_id} assigned to {cs.station_id}")
                 return cs
         return None
@@ -119,6 +122,7 @@ class FactoryController:
         for ts in self.test_stations:
             if ts.is_available_test():
                 ts.reserve_test(d)
+                d.bench_id = ts.station_id
                 print(f"Time {self.env.now:.2f} Device {d.device_id} assigned to {ts.station_id}")
                 return ts
         return None

@@ -1,0 +1,7 @@
+,baseline (rate 0.2),fast arm (rate 0.02)
+Wait: charger + arm,158.1,45.8
+Charging,32.5,28.4
+Wait: bench + arm,10.3,1.1
+Testing,20.7,18.8
+Wait: arm to Done Rack,10.9,0.5
+Total cycle time,232.5,94.59999999999998

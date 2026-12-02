@@ -1,0 +1,5 @@
+config,runs,devices_checked,moves_checked,S1_charge_before_test,S2_station_capacity,S3_arm_mutual_exclusion,S4_runtime_guard,L1_conservation,L2_progress
+"baseline (n=24, m=20)",100,47900,19246,0,0,0,0,0,0
+"high contention (n=4, m=2)",100,47900,10352,0,0,0,0,0,0
+fast arm (rate=0.02),100,47900,104169,0,0,0,0,0,0
+light load (arrival=10 min),100,4700,13234,0,0,0,0,0,0
