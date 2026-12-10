@@ -4,6 +4,8 @@ class Device:
         self.state = "NEW"
         self.battery_level = 0.0          # percent, 0..100
         self.location = None              # name of where the device currently is
+        self.charger_id = None            # charger it was assigned to
+        self.bench_id = None              # test bench it was assigned to
         self.arrival_time = None
         self.charge_start = None
         self.charge_end = None

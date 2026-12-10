@@ -47,7 +47,11 @@ Built with **Python** and **[SimPy](https://simpy.readthedocs.io/)**.
 | File | Contents |
 |---|---|
 | `main.py` | Runs one 8-hour shift and prints the results |
-| `experiments.py` | Changes one setting at a time, averages 5 seeds per setting, and saves a CSV and a chart |
+| `experiments.py` | Changes one setting at a time (n, m, arrival rate, arm speed) over 10 seeds and saves every run to `results/experiment_runs.csv` |
+| `analysis.py` | pandas and matplotlib analysis: summary tables, time-per-phase breakdown, and charts in `results/plots/` |
+| `verification.py` | Checks safety and liveness properties over 400 runs and saves `results/verification_results.csv` |
+| `tests/test_factory.py` | pytest suite: unit tests, integration tests, property tests and fault-injection tests |
+| `results/` | Generated data (CSV) and charts (PNG) |
 | `factory_controller.py` | `FactoryController`: arrivals, charger and bench assignment, the `can_test()` safety rule, arm commands, statistics |
 | `robotic_arm.py` | `RoboticArm`: travel time, `pick`, `place`, `execute(cmd)`, utilization |
 | `move_command.py` | `MoveCommand`: one move order with issued, started and completed times |
@@ -82,13 +86,27 @@ pip install -r requirements.txt
 python main.py
 ```
 
-**Run the experiments:**
+**Run the experiments, then analyze them:**
 
 ```bash
 python experiments.py
 ```
 
-This writes `experiment_results.csv`, and `experiment_results.png` if matplotlib is installed.
+```bash
+python analysis.py
+```
+
+**Verify the safety and liveness properties:**
+
+```bash
+python verification.py
+```
+
+**Run the tests:**
+
+```bash
+pytest -v
+```
 
 ### Changing the configuration
 
@@ -122,18 +140,37 @@ fc = FactoryController(
 | Test bench utilization | 26.0% |
 | Safety violations | 0 |
 
-### Experiments (averaged over 5 seeds)
+### Experiments (mean of 10 seeds, 8-hour shift)
 
 | Setting changed | Range | Throughput (devices/hour) |
 |---|---|---|
-| Arm travel rate (min per grid unit) | 0.30 → 0.05 | 4.8 → 28.0 |
-| Number of chargers | 12 → 36 | 7.3 → 7.4 |
-| Number of test benches | 10 → 30 | ≈ 7.4 throughout |
-| Arrival interval (min) | 1 → 5 | 7.4 → 6.9 |
+| Arm travel rate (min per grid unit) | 0.30 → 0.02 | 4.8 → 42.0 |
+| Number of chargers (n) | 12 → 36 | 7.3 → 7.4 |
+| Number of test benches (m) | 10 → 30 | ≈ 7.4 throughout |
+| Arrival interval (min) | 1 → 10 | 7.4 → 5.1 |
+| Number of chargers, with a fast arm (0.02) | 12 → 36 | 22.0 → 49.9 |
+| Number of test benches, with a fast arm (0.02) | 10 → 30 | 27.2 → 42.4 (levels off at 20) |
+
+Full tables are in `results/experiment_summary.csv` and `results/phase_breakdown.csv`. Charts are in `results/plots/`.
+
+### Verification
+
+`verification.py` checks these properties on every run, across 4 configurations × 100 seeds (400 runs, about 148,000 devices and 147,000 arm moves). It found **0 violations**.
+
+| Property | Type | What it checks |
+|---|---|---|
+| S1 Charge before test | Safety | No device starts testing before it finishes charging at 100% |
+| S2 Station capacity | Safety | No charger or bench ever holds two devices at once |
+| S3 Arm mutual exclusion | Safety | The arm never performs two moves at the same time |
+| S4 Runtime guard | Safety | The controller's `can_test()` check never had to block a device |
+| L1 Conservation | Liveness | No device is ever lost or duplicated |
+| L2 Progress | Liveness | Devices actually finish |
+
+The pytest suite (58 tests) includes fault-injection tests that feed the checker deliberately broken runs, to prove it catches real violations.
 
 ### Takeaway
 
-The single robotic arm is the bottleneck. It is busy about 99% of the time, while chargers and benches sit idle about three quarters of the time. Making the arm twice as fast roughly doubles throughput, but adding chargers or benches does almost nothing. The best ways to improve this factory are a **second arm** or **smarter move ordering**, such as prioritizing moves that free a charger or bench, not more stations.
+With the default arm speed, the single robotic arm is the bottleneck. It is busy about 99% of the time, and about 158 of a device's 233 minutes are spent waiting for a charger and the arm. Adding chargers or benches does nothing until the arm is faster. With a 10× faster arm, the chargers become the bottleneck (94% busy), and adding chargers raises throughput from 22 to 50 devices per hour. The best improvement is a **second arm** or **smarter move ordering**, followed by **more chargers**.
 
 ---
 

@@ -1,0 +1,32 @@
+experiment,param,value,throughput_per_hour_mean,throughput_per_hour_std,avg_cycle_time_mean,avg_cycle_time_std,arm_utilization_mean,arm_utilization_std,charger_utilization_mean,charger_utilization_std,bench_utilization_mean,bench_utilization_std,idle_rack_size_mean,idle_rack_size_std
+Arrival interval,arrival_interval,1.0,7.375,0.195,225.688,4.296,0.992,0.003,0.267,0.026,0.26,0.02,410.2,2.044
+Arrival interval,arrival_interval,2.0,7.288,0.132,198.571,4.589,0.988,0.002,0.251,0.016,0.26,0.017,171.0,1.414
+Arrival interval,arrival_interval,3.0,7.05,0.197,168.141,5.013,0.975,0.003,0.257,0.022,0.25,0.017,91.6,1.43
+Arrival interval,arrival_interval,4.0,7.0,0.156,144.51,4.993,0.962,0.007,0.245,0.014,0.249,0.02,51.6,1.35
+Arrival interval,arrival_interval,5.0,6.912,0.243,118.85,8.476,0.947,0.005,0.252,0.013,0.237,0.018,28.2,2.201
+Arrival interval,arrival_interval,10.0,5.112,0.109,59.575,3.996,0.655,0.013,0.146,0.017,0.118,0.008,0.0,0.0
+Number of chargers (n),num_chargers,12.0,7.338,0.229,225.727,4.436,0.99,0.007,0.526,0.043,0.266,0.031,410.4,2.413
+Number of chargers (n),num_chargers,18.0,7.375,0.195,225.688,4.296,0.992,0.003,0.356,0.034,0.26,0.02,410.2,2.044
+Number of chargers (n),num_chargers,24.0,7.375,0.195,225.688,4.296,0.992,0.003,0.267,0.026,0.26,0.02,410.2,2.044
+Number of chargers (n),num_chargers,30.0,7.375,0.195,225.688,4.296,0.992,0.003,0.214,0.021,0.26,0.02,410.2,2.044
+Number of chargers (n),num_chargers,36.0,7.375,0.195,225.688,4.296,0.992,0.003,0.178,0.017,0.26,0.02,410.2,2.044
+Number of test benches (m),num_benches,10.0,7.4,0.165,227.346,6.908,0.992,0.002,0.268,0.024,0.529,0.054,410.4,2.319
+Number of test benches (m),num_benches,15.0,7.375,0.195,225.688,4.296,0.992,0.003,0.267,0.026,0.346,0.027,410.2,2.044
+Number of test benches (m),num_benches,20.0,7.375,0.195,225.688,4.296,0.992,0.003,0.267,0.026,0.26,0.02,410.2,2.044
+Number of test benches (m),num_benches,25.0,7.375,0.195,225.688,4.296,0.992,0.003,0.267,0.026,0.208,0.016,410.2,2.044
+Number of test benches (m),num_benches,30.0,7.375,0.195,225.688,4.296,0.992,0.003,0.267,0.026,0.173,0.013,410.2,2.044
+Arm travel rate,base_travel_rate,0.02,41.975,1.659,85.775,5.944,0.601,0.024,0.94,0.005,0.719,0.055,101.8,13.373
+Arm travel rate,base_travel_rate,0.05,28.15,0.357,141.241,3.179,0.976,0.004,0.691,0.023,0.583,0.024,227.1,2.807
+Arm travel rate,base_travel_rate,0.1,14.425,0.251,194.373,2.768,0.993,0.001,0.409,0.017,0.379,0.023,345.3,2.627
+Arm travel rate,base_travel_rate,0.2,7.375,0.195,225.688,4.296,0.992,0.003,0.267,0.026,0.26,0.02,410.2,2.044
+Arm travel rate,base_travel_rate,0.3,4.838,0.187,232.3,8.24,0.993,0.003,0.205,0.021,0.211,0.019,431.1,2.234
+"Number of chargers, fast arm",num_chargers,12.0,22.025,0.795,165.592,8.67,0.312,0.012,0.966,0.002,0.384,0.03,283.9,6.154
+"Number of chargers, fast arm",num_chargers,18.0,32.6,2.146,120.761,9.778,0.464,0.034,0.955,0.003,0.559,0.047,188.6,18.704
+"Number of chargers, fast arm",num_chargers,24.0,41.975,1.659,85.775,5.944,0.601,0.024,0.94,0.005,0.719,0.055,101.8,13.373
+"Number of chargers, fast arm",num_chargers,30.0,47.588,1.598,67.323,5.985,0.681,0.024,0.918,0.011,0.817,0.039,51.4,14.112
+"Number of chargers, fast arm",num_chargers,36.0,49.862,1.221,60.766,5.886,0.72,0.014,0.887,0.016,0.883,0.019,25.9,10.214
+"Number of benches, fast arm",num_benches,10.0,27.212,1.719,140.536,10.503,0.41,0.022,0.953,0.003,0.937,0.011,227.0,13.687
+"Number of benches, fast arm",num_benches,15.0,37.125,1.229,106.629,7.547,0.54,0.015,0.945,0.005,0.872,0.038,143.7,9.855
+"Number of benches, fast arm",num_benches,20.0,41.975,1.659,85.775,5.944,0.601,0.024,0.94,0.005,0.719,0.055,101.8,13.373
+"Number of benches, fast arm",num_benches,25.0,41.862,2.475,87.162,10.323,0.598,0.036,0.939,0.007,0.579,0.05,103.9,20.008
+"Number of benches, fast arm",num_benches,30.0,42.375,2.56,87.471,9.36,0.603,0.037,0.938,0.007,0.487,0.042,100.8,20.628
